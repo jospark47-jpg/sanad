@@ -272,3 +272,4 @@ html[dir=rtl] .leader{padding:10px 10px 10px 22px}
 .mascot img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
 .mascot em{position:absolute;bottom:4px;inset-inline-end:0;font-style:normal;font-size:9px;font-weight:800;background:rgba(0,0,0,.5);color:#fff;padding:1px 6px;border-radius:6px}
 @media(max-width:1020px){.mascot{height:190px}.mascot .mw{width:92px}.mascot.r .mw{inset-inline-end:14px}.mascot.l .mw{inset-inline-start:14px}}
+.demo-note{font-size:12.5px;line-height:1.55;opacity:.82;max-width:640px;margin-top:14px;padding-inline-start:10px;border-inline-start:2px solid var(--a)}
