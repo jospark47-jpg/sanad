@@ -266,10 +266,21 @@ html[dir=rtl] .leader{padding:10px 10px 10px 22px}
 .leader .ph em{position:absolute;bottom:2px;inset-inline-end:-2px;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.08em;background:rgba(0,0,0,.55);color:rgba(255,255,255,.9);padding:1px 6px;border-radius:6px}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
+.demo-note{font-size:12.5px;line-height:1.55;opacity:.82;max-width:640px;margin-top:14px;padding-inline-start:10px;border-inline-start:2px solid var(--a)}
+
 .mascot{position:relative;height:290px;z-index:5;pointer-events:none}
 .mascot .mw{position:absolute;bottom:0;width:150px;animation:bob 4s ease-in-out infinite}
 .mascot.r .mw{inset-inline-end:40px}.mascot.l .mw{inset-inline-start:40px}
 .mascot img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
-.mascot em{position:absolute;bottom:4px;inset-inline-end:0;font-style:normal;font-size:9px;font-weight:800;background:rgba(0,0,0,.5);color:#fff;padding:1px 6px;border-radius:6px}
-@media(max-width:1020px){.mascot{height:190px}.mascot .mw{width:92px}.mascot.r .mw{inset-inline-end:14px}.mascot.l .mw{inset-inline-start:14px}}
-.demo-note{font-size:12.5px;line-height:1.55;opacity:.82;max-width:640px;margin-top:14px;padding-inline-start:10px;border-inline-start:2px solid var(--a)}
+.mascot em,.peek em{position:absolute;bottom:4px;inset-inline-end:0;font-style:normal;font-size:9px;font-weight:800;background:rgba(0,0,0,.5);color:#fff;padding:1px 6px;border-radius:6px}
+.mascot .plc{position:absolute;left:27%;width:62%;top:50%;height:19%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;line-height:1.15;font-weight:800;color:#0E5C3A;transform:rotate(-1.5deg)}
+.mascot .totop{position:absolute;top:-6px;inset-inline-start:48px;pointer-events:auto;background:#F2A900;color:#1a1a1a;font-weight:800;font-size:12px;padding:4px 10px;border-radius:14px;box-shadow:0 3px 8px rgba(0,0,0,.25);white-space:nowrap;text-decoration:none}
+.mascot.p6 .mw{width:140px}.mascot.p8 .mw{width:140px}
+.peek{position:absolute;bottom:0;inset-inline-end:0;width:120px;z-index:3;pointer-events:none}
+.peek img{display:block;width:100%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+html[dir=ltr] .peek img{transform:scaleX(-1)}
+.peek em{inset-inline-end:auto;inset-inline-start:10px;bottom:auto;top:30%}
+@media(max-width:1020px){.mascot{height:190px}.mascot .mw,.mascot.p6 .mw,.mascot.p8 .mw{width:98px}.mascot.r .mw{inset-inline-end:14px}.mascot.l .mw{inset-inline-start:14px}.mascot .plc{font-size:8.5px}.mascot .totop{font-size:10px;inset-inline-start:30px}.peek{width:78px}}
+.pagehero .in{padding-inline-end:150px}
+@media(max-width:1020px){.pagehero .in{padding-inline-end:84px}}
+@media(max-width:760px){.peek{display:none}.pagehero .in{padding-inline-end:0}}
