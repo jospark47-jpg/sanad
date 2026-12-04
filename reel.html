@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1280px;height:720px;overflow:hidden;background:#062a1c;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;color:#fff}
+#st{position:relative;width:1280px;height:720px;overflow:hidden}
+.sc{position:absolute;inset:0;opacity:0}
+.sc img{position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;transform-origin:50% 50%}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,42,28,.15) 0%,rgba(6,42,28,.1) 40%,rgba(6,42,28,.92) 100%)}
+.cap{position:absolute;left:70px;right:70px;bottom:92px;font-size:46px;font-weight:800;line-height:1.35;text-shadow:0 3px 18px rgba(0,0,0,.8)}
+.cap::before{content:"";display:block;width:90px;height:7px;background:#F2A900;border-radius:4px;margin-bottom:16px}
+.num{direction:ltr;position:absolute;top:44px;font-size:22px;font-weight:700;color:#F2A900;letter-spacing:.1em;background:rgba(6,42,28,.6);padding:6px 16px;border-radius:99px}
+.title{background:radial-gradient(circle at 30% 30%,#14764b,#062a1c);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:0 100px}
+.title h1{font-size:68px;font-weight:900;line-height:1.2}
+.title h1 em{font-style:normal;color:#F2A900}
+.title .k{font-size:26px;color:#F2A900;font-weight:800;letter-spacing:.12em}
+.title p{font-size:30px;opacity:.9}
+#bar{position:absolute;left:0;bottom:0;height:6px;background:#F2A900;width:0}
+#ai{position:absolute;bottom:26px;font-size:14px;opacity:.75;padding:3px 12px;border:1px solid rgba(255,255,255,.4);border-radius:99px}
+</style></head><body><div id="st"></div><script src="reels.js"></script><script>
+var Q=new URLSearchParams(location.search),LANG=Q.get('lang')||'en',REEL=Q.get('reel')||'c',T=parseFloat(Q.get('t')||'0');
+var AR=LANG==='ar';document.documentElement.dir=AR?'rtl':'ltr';
+var st=document.getElementById('st');
+function cl(x,a,b){return Math.max(a,Math.min(b,x))}
+function rng(t,a,b){return cl((t-a)/(b-a),0,1)}
+function ez(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+var R=window.REELS[REEL],IM=window.IMC;
+var side=AR?'right':'left';
+var items=[],t0=0,TITLE=2.2,SC=3.4,END=2.4;
+// title
+var ti=document.createElement('div');ti.className='sc title';
+ti.innerHTML='<div class="k">'+(AR?'سند':'SANAD')+'</div><h1>'+(AR?R.t_ar:R.t_en)+'</h1><p>'+(AR?R.s_ar:R.s_en)+'</p>';
+st.appendChild(ti);items.push({e:ti,s:0,d:TITLE,type:'t'});t0=TITLE;
+R.imgs.forEach(function(n,i){var d=document.createElement('div');d.className='sc';
+  var c=IM[n]?(AR?IM[n].ar:IM[n].en):'';if(R.caps&&R.caps[n])c=AR?R.caps[n][0]:R.caps[n][1];
+  d.innerHTML='<img src="img/'+n+'.jpg"><div class="sh"></div><div class="num" style="'+side+':60px">'+('0'+(i+1)).slice(-2)+' / '+('0'+R.imgs.length).slice(-2)+'</div><div class="cap">'+c+'</div>';
+  st.appendChild(d);items.push({e:d,s:t0,d:SC,type:'i',i:i,img:d.querySelector('img'),cap:d.querySelector('.cap')});t0+=SC});
+var en=document.createElement('div');en.className='sc title';
+en.innerHTML='<div class="k">'+(AR?'سند':'SANAD')+'</div><h1>'+(AR?R.e_ar:R.e_en)+'</h1>';
+st.appendChild(en);items.push({e:en,s:t0,d:END,type:'t'});t0+=END;
+var DUR=t0;
+var bar=document.createElement('div');bar.id='bar';st.appendChild(bar);
+var ai=document.createElement('div');ai.id='ai';ai.style[side]='60px';ai.textContent=AR?'صور مولّدة بالذكاء الاصطناعي':'AI-generated imagery';st.appendChild(ai);
+function render(t){
+  items.forEach(function(o){
+    var on=t>=o.s-.01&&t<=o.s+o.d+.45;var p=cl((t-o.s)/o.d,0,1);
+    var fi=rng(t,o.s,o.s+.5),fo=1-rng(t,o.s+o.d-.1,o.s+o.d+.4);
+    o.e.style.opacity=on?(o.s===0?fo:Math.min(fi,fo)):0;
+    if(on&&o.type==='i'){
+      var dir=o.i%2?1:-1,z=1.04+.12*p;
+      o.img.style.transform='scale('+z+') translate('+(dir*-18*p)+'px,'+(o.i%3==0?-8*p:6*p)+'px)';
+      o.cap.style.opacity=ez(rng(p,.08,.22))*(1-rng(p,.92,1));
+      o.cap.style.transform='translateY('+(26*(1-ez(rng(p,.08,.25))))+'px)';
+    }
+    if(on&&o.type==='t'){var k=o.e;k.style.transform='scale('+(1+.03*p)+')'}
+  });
+  bar.style.width=(100*cl(t/DUR,0,1))+'%';
+}
+window.render=render;window.DUR=DUR;render(T);
+</script></body></html>

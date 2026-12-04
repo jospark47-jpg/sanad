@@ -3,14 +3,15 @@ var html=document.documentElement;if(/static/.test(location.search))html.classLi
 function lang(){return html.getAttribute('lang')||'ar'}
 function setLang(l){
   html.setAttribute('lang',l);html.setAttribute('dir',l==='ar'?'rtl':'ltr');
-  try{localStorage.setItem('sanad_lang',l)}catch(e){}
+  try{localStorage.setItem('sanad_lang3',l)}catch(e){}
   document.title=(document.querySelector('meta[name="t-'+l+'"]')||{}).content||document.title;
   var b=document.getElementById('langbtn');if(b)b.textContent=l==='ar'?'English':'العربية';
+  document.querySelectorAll('video[data-base]').forEach(function(v){var b=v.dataset.base,u='video/'+b+'-'+l+'.mp4';if(v.getAttribute('data-cur')!==u){v.setAttribute('data-cur',u);v.poster='video/'+b+'-'+l+'.jpg';v.src=u;v.load()}});
   if(window.__demoReset)window.__demoReset(true);
 }
-var saved=null;try{saved=localStorage.getItem('sanad_lang')}catch(e){}
+var saved=null;try{saved=localStorage.getItem('sanad_lang3')}catch(e){}
 var q=new URLSearchParams(location.search).get('lang');
-setLang(q||saved||'ar');
+setLang(q||saved||'en');
 document.getElementById('langbtn').addEventListener('click',function(){setLang(lang()==='ar'?'en':'ar')});
 var bg=document.getElementById('burger');
 if(bg)bg.addEventListener('click',function(){document.getElementById('nav').classList.toggle('open')});
